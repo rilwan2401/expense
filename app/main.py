@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 
-from databse import Base, engine
+from database import Base, engine
 from routes.expenses import router as expense_router
 
+# Create database tables
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -10,7 +11,9 @@ app = FastAPI(
     version="1.0.0"
 )
 
-pp.include_router(expense_router)
+# Include Routes
+app.include_router(expense_router)
+
 
 @app.get("/")
 async def root():
